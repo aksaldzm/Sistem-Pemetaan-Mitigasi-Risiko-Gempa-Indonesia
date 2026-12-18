@@ -160,9 +160,12 @@ Buatkan laporan singkat dan terstruktur:
 2. Rekomendasi Kesiapsiagaan Praktis untuk masyarakat di wilayah {regions_str}.
 Gunakan bahasa Indonesia yang jelas, tenang, dan mudah dipahami.
 """
-         response = client.models.generate_content(
+         try:
+            response = client.models.generate_content(
                 model='gemini-3.5-flash-lite',
                 contents=prompt,
             )
-         st.success("Analisis AI Selesai!")
-         st.markdown(response.text)
+            st.success("Analisis AI Selesai!")
+            st.markdown(response.text)
+        except Exception as e:
+            st.warning("Server Gemini sedang sibuk atau mengalami gangguan sementara. Silakan klik tombol lagi beberapa saat.")
