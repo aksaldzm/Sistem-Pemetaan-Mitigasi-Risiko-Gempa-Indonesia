@@ -167,5 +167,5 @@ Gunakan bahasa Indonesia yang jelas, tenang, dan mudah dipahami.
             )
             st.success("Analisis AI Selesai!")
             st.markdown(response.text)
-        except Exception as e:
+         except Exception as e:
             st.warning("Server Gemini sedang sibuk atau mengalami gangguan sementara. Silakan klik tombol lagi beberapa saat.")
